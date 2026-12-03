@@ -66,3 +66,19 @@ cargo run --example mesh --features opengl,debug --release
 
 [mesh_gif]: https://thumbs.gfycat.com/AcademicGlossyKingfisher-small.gif
 [mesh_gfycat]: https://gfycat.com/academicglossykingfisher
+
+
+## [Icon hot-update verification](icon_hot_update.rs)
+
+An automated pixel check for transactional updates to a fixed group of three
+texture-array icons. It renders the icons through the existing
+`texture_array::Batch` into an off-screen `Canvas`, compares every read-back
+pixel with deterministic fixtures, verifies `Key` to `Index` mapping, and
+checks that a corrupt group leaves the previous atlas and batch usable.
+
+```
+cargo run --example icon_hot_update --features opengl
+```
+
+The example creates a short-lived window and exits after printing the staged
+results. On a headless Linux machine, run it under Xvfb.

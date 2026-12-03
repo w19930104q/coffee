@@ -1,10 +1,12 @@
 //! Build, load, and use texture arrays.
 mod batch;
 mod builder;
+mod hot_update;
 mod loader;
 
 pub use batch::Batch;
 pub use builder::Builder;
+pub use hot_update::{IconGroup, IconSlot, UpdateReport, ICON_COUNT};
 pub use loader::{Indices, Key, Loader};
 
 use std::fmt;
@@ -19,6 +21,11 @@ use crate::graphics::gpu::Texture;
 ///
 /// You need to use a [`Builder`] or a [`Loader`] to create one. Use a [`Batch`]
 /// to draw it.
+///
+/// For a fixed group of icons that must switch atomically only after every
+/// member has been built, use [`IconGroup`]. It prepares a complete candidate
+/// group and commits it only after all images and `Key`/[`Index`] mappings
+/// succeed. A corrupt member leaves the active atlas and indices usable.
 ///
 /// Cloning a [`TextureArray`] is cheap, it only clones a handle. It does not
 /// create new copy of the texture on the GPU.
