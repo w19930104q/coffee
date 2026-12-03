@@ -5,6 +5,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `Target::canvas`, which enters an off-screen stage on a `Canvas` from
+  within another `Target`. Nested targets can be composed this way; once
+  the off-screen stage ends, the host `Target` is usable again with its
+  view, transformation, and clear scope untouched.
+- `Target::width` and `Target::height`, returning the size of a `Target`.
+
+### Changed
+- `Canvas::new` now fails with `Error::CanvasCreation` when a dimension is
+  zero instead of requesting an invalid texture from the backend.
+
+### Fixed
+- Textured quad rendering (`Image`, `Canvas`, `Batch`...) producing blank
+  or corrupted output on the Vulkan, Metal, D3D11, and D3D12 backends. The
+  texture sampler was created with a comparison function, which makes
+  regular sampling undefined.
+- `Canvas::read_pixels` deadlocking on the Vulkan, Metal, D3D11, and D3D12
+  backends. The device is now polled so the buffer mapping completes.
 
 ## [0.4.1] - 2020-05-11
 ### Fixed

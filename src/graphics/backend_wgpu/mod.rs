@@ -79,6 +79,59 @@ impl Gpu {
         ))
     }
 
+    /// Creates a [`Gpu`] without a window nor a surface.
+    ///
+    /// This is only used to test off-screen rendering (e.g. [`Canvas`])
+    /// in environments where there is no window system available.
+    ///
+    /// [`Gpu`]: struct.Gpu.html
+    /// [`Canvas`]: struct.Canvas.html
+    #[cfg(test)]
+    pub(crate) fn headless() -> Result<Gpu> {
+        let (mut device, queue) = futures::executor::block_on(async {
+            let adapter = wgpu::Adapter::request(
+                &wgpu::RequestAdapterOptions {
+                    power_preference: wgpu::PowerPreference::LowPower,
+                    compatible_surface: None,
+                },
+                wgpu::BackendBit::all(),
+            )
+            .await
+            .ok_or_else(|| {
+                Error::GpuCreation(String::from(
+                    "No compatible graphics adapter found",
+                ))
+            })?;
+
+            let (device, queue) = adapter
+                .request_device(&wgpu::DeviceDescriptor {
+                    extensions: wgpu::Extensions {
+                        anisotropic_filtering: false,
+                    },
+                    limits: wgpu::Limits::default(),
+                })
+                .await;
+
+            Ok::<(wgpu::Device, wgpu::Queue), Error>((device, queue))
+        })?;
+
+        let quad_pipeline = quad::Pipeline::new(&mut device);
+        let triangle_pipeline = triangle::Pipeline::new(&mut device);
+
+        let encoder =
+            device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("coffee::backend encoder"),
+            });
+
+        Ok(Gpu {
+            device,
+            queue,
+            quad_pipeline,
+            triangle_pipeline,
+            encoder,
+        })
+    }
+
     pub(super) fn clear(&mut self, view: &TargetView, color: Color) {
         let [r, g, b, a] = color.into_linear();
 

@@ -195,7 +195,15 @@ impl Drawable {
 
         use futures::executor::block_on;
 
-        let result = block_on(buffer.map_read(0, buffer_size));
+        // The mapping is requested eagerly, but its callback is only fired
+        // when the device is polled. We need to explicitly wait for the
+        // copy to finish and the callback to fire before blocking on the
+        // future, or we will deadlock.
+        let mapping = buffer.map_read(0, buffer_size);
+
+        device.poll(wgpu::Maintain::Wait);
+
+        let result = block_on(mapping);
 
         let bgra = match result {
             Ok(mapping) => mapping.as_slice().to_vec(),

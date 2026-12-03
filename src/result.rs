@@ -18,6 +18,12 @@ pub enum Error {
     /// The window creation failed.
     WindowCreation(String),
 
+    /// A graphics processor could not be initialized.
+    GpuCreation(String),
+
+    /// A canvas could not be created.
+    CanvasCreation(String),
+
     /// A texture array failed to load.
     TextureArray(texture_array::Error),
 
@@ -33,6 +39,12 @@ impl fmt::Display for Error {
         match self {
             Error::WindowCreation(error) => {
                 write!(f, "Window creation error: {}", error)
+            }
+            Error::GpuCreation(error) => {
+                write!(f, "Gpu creation error: {}", error)
+            }
+            Error::CanvasCreation(error) => {
+                write!(f, "Canvas creation error: {}", error)
             }
             Error::TextureArray(error) => {
                 write!(f, "Texture array error: {}", error)
