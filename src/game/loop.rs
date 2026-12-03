@@ -127,6 +127,22 @@ pub trait Loop<Game: super::Game> {
                 winit::event::WindowEvent::Resized(logical_size) => {
                     window.resize(logical_size);
                 }
+                winit::event::WindowEvent::Focused(focused) => {
+                    if focused {
+                        timer.resume();
+                    } else {
+                        timer.pause();
+                    }
+
+                    game_loop.on_input(
+                        &mut input,
+                        input::Event::Window(if focused {
+                            window::Event::Focused
+                        } else {
+                            window::Event::Unfocused
+                        }),
+                    );
+                }
                 _ => {
                     match event {
                         winit::event::WindowEvent::KeyboardInput {
