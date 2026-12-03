@@ -10,6 +10,7 @@ mod keyboard_and_mouse;
 
 pub use crate::graphics::window::winit::event::ElementState as ButtonState;
 pub use event::Event;
+pub use gamepad::Gamepads;
 pub use keyboard::Keyboard;
 pub use keyboard_and_mouse::KeyboardAndMouse;
 pub use mouse::Mouse;

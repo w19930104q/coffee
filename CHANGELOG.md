@@ -5,6 +5,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `input::Gamepads`, a gamepad input tracker that keeps the state of every
+  gamepad isolated per device session. When a gamepad disconnects, all of
+  its pressed buttons are released and its axes return to zero.
+
+### Changed
+- `gamepad::Id` now identifies a device session instead of a device slot.
+  A gamepad that reconnects is given a new `Id`, even if it shows up on the
+  same slot as before, so events of a new session can never be mistaken for
+  events of an old one.
 
 ## [0.4.1] - 2020-05-11
 ### Fixed
