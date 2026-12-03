@@ -169,13 +169,28 @@ impl<'a, Message, Renderer> Widget<Message, Renderer>
         cursor_position: Point,
         messages: &mut Vec<Message>,
     ) {
-        self.children.iter_mut().zip(layout.children()).for_each(
-            |(child, layout)| {
-                child
-                    .widget
-                    .on_event(event, layout, cursor_position, messages)
-            },
-        );
+        let captured = self
+            .children
+            .iter_mut()
+            .zip(layout.children())
+            .find(|(child, _)| child.widget.captures_pointer());
+
+        if let Some((child, layout)) = captured {
+            child
+                .widget
+                .on_event(event, layout, cursor_position, messages);
+        } else {
+            self.children.iter_mut().zip(layout.children()).for_each(
+                |(child, layout)| {
+                    child.widget.on_event(
+                        event,
+                        layout,
+                        cursor_position,
+                        messages,
+                    )
+                },
+            );
+        }
     }
 
     fn draw(
@@ -207,6 +222,12 @@ impl<'a, Message, Renderer> Widget<Message, Renderer>
         for child in &self.children {
             child.widget.hash(state);
         }
+    }
+
+    fn captures_pointer(&self) -> bool {
+        self.children
+            .iter()
+            .any(|child| child.widget.captures_pointer())
     }
 }
 

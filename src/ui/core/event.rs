@@ -1,4 +1,4 @@
-use crate::input::{self, gamepad, keyboard, mouse};
+use crate::input::{self, gamepad, keyboard, mouse, window};
 
 /// A user interface event.
 ///
@@ -12,6 +12,9 @@ pub enum Event {
 
     /// A mouse event
     Mouse(mouse::Event),
+
+    /// A window event
+    Window(window::Event),
 
     /// A gamepad event
     Gamepad {
@@ -30,10 +33,12 @@ impl Event {
                 Some(Event::Keyboard(keyboard_event))
             }
             input::Event::Mouse(mouse_event) => Some(Event::Mouse(mouse_event)),
+            input::Event::Window(window_event) => {
+                Some(Event::Window(window_event))
+            }
             input::Event::Gamepad { id, event, .. } => {
                 Some(Event::Gamepad { id, event })
             }
-            _ => None,
         }
     }
 }

@@ -49,6 +49,16 @@ pub trait Widget<Message, Renderer>: std::fmt::Debug {
     /// [`Text`]: ../widget/text/struct.Text.html
     fn hash(&self, state: &mut Hasher);
 
+    /// Returns whether this widget currently owns an active pointer drag.
+    ///
+    /// Containers use this signal to keep events belonging to a drag inside the
+    /// subtree that started it. The session is stored in widget state and can
+    /// therefore survive pointer leaves and window focus changes. Widgets
+    /// without drag interactions use the default `false`.
+    fn captures_pointer(&self) -> bool {
+        false
+    }
+
     /// Processes a runtime [`Event`].
     ///
     /// It receives:

@@ -240,6 +240,10 @@ where
     fn hash(&self, state: &mut Hasher) {
         self.widget.hash(state);
     }
+
+    fn captures_pointer(&self) -> bool {
+        self.widget.captures_pointer()
+    }
 }
 
 struct Explain<'a, Message, Renderer> {
@@ -295,5 +299,9 @@ where
 
     fn hash(&self, state: &mut Hasher) {
         self.element.widget.hash(state);
+    }
+
+    fn captures_pointer(&self) -> bool {
+        self.element.widget.captures_pointer()
     }
 }

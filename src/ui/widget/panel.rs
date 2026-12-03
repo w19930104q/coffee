@@ -139,6 +139,10 @@ where
     fn hash(&self, state: &mut Hasher) {
         self.style.hash(state);
     }
+
+    fn captures_pointer(&self) -> bool {
+        self.content.widget.captures_pointer()
+    }
 }
 
 /// The renderer of a [`Panel`].

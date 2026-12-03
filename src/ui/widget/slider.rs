@@ -173,6 +173,10 @@ where
     fn hash(&self, state: &mut Hasher) {
         self.style.hash(state);
     }
+
+    fn captures_pointer(&self) -> bool {
+        self.state.is_dragging
+    }
 }
 
 /// The local state of a [`Slider`].
